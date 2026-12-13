@@ -40,9 +40,9 @@ Authors: Péter Diviánszky, István Márton, Erika Bene, Tamás Vértesi
 
 Location: §II.C, printed and PDF p. 6, right column, final sentence of the paragraph immediately after Eq. (38), beginning “It should be noted, however”.
 
-Diviánszky, Márton, Bene and Vértesi derive the critical efficiency as the reciprocal of the witness ratio for rank-one projective measurements when failures are assigned to the positive outcome, in Equation 38. They bound that ratio between 1.5682 and 2 in Equation 22 and pose sharpness for the general model immediately after Equation 38.
+In Equation 38, Diviánszky, Márton, Bene and Vértesi derive the restricted critical efficiency as the reciprocal of the supremum of the witness ratios defined in Equation 19. Equation 22 bounds this supremum between 1.5682 and 2. The paragraph after Equation 38 asks whether the efficiency is sharp for the general model.
 
-Previous manuscript commit: `6686f1290e525e901530fca417677680706aa0ca`
+Previous manuscript commit: `54f07a4d87a9b264933c21f8da2cf9de4b8982f2`
 
 ## 中文题面
 
