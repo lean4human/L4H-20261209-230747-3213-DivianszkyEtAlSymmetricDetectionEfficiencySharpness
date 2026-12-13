@@ -34,6 +34,24 @@ q(M)&=\max_{\substack{a_x,v_y\in\mathbb R^3\\\|a_x\|_2=\|v_y\|_2=1}}
 $$
 In Eq. (19), $K_D$ is the supremum of $(q(M)-S(M))/(L_2(M)-S(M))$ over such matrices of all positive finite sizes with $L_2(M)>S(M)$.
 
+## Source attribution
+
+Authors: Péter Diviánszky, István Márton, Erika Bene, Tamás Vértesi
+
+Location: §II.C, printed and PDF p. 6, right column, final sentence of the paragraph immediately after Eq. (38), beginning “It should be noted, however”.
+
+Diviánszky, Márton, Bene and Vértesi derive the critical efficiency as the reciprocal of the witness ratio for rank-one projective measurements when failures are assigned to the positive outcome, in Equation 38. They bound that ratio between 1.5682 and 2 in Equation 22 and pose sharpness for the general model immediately after Equation 38.
+
+Previous manuscript commit: `6686f1290e525e901530fca417677680706aa0ca`
+
+## 中文题面
+
+在制备与测量实验中，Alice 根据输入 $x$ 制备并发送一个量子比特。Bob 根据输入 $y$ 选择一个二结果量子比特测量。共同探测效率为 $\eta\in[0,1]$。探测成功时报告 $+1$ 或 $-1$，探测失败时记录第三种结果 $0$。
+
+设 $\eta_{\mathrm{gen}}$ 为下列效率的下确界。在该效率下，存在一个具有有限多个制备和测量设置的上述实验，其完整三结果概率表无法用共享随机性下的一比特经典通信复现。允许任意量子比特态，探测成功时允许任意二结果量子比特测量。
+
+原文对秩一投影测量且将探测失败归为 $+1$ 的情形得到临界效率 $1/K_D$。该值作为一般模型临界效率的上界是否尖锐，即是否有 $\eta_{\mathrm{gen}}=1/K_D$？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
