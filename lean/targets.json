@@ -33,9 +33,9 @@
         ],
         "locator": "§II.C, printed and PDF p. 6, right column, final sentence of the paragraph immediately after Eq. (38), beginning “It should be noted, however”.",
         "path": "README.md",
-        "prior_credit": "Diviánszky, Márton, Bene and Vértesi derive the critical efficiency $1/K_D$ for rank-one projective measurements with failures assigned to $+1$ in Eq. (38). They give $1.5682\\le K_D\\le2$ in Eq. (22) and pose the sharpness question for the general model in the paragraph after Eq. (38).",
-        "revision": "6686f1290e525e901530fca417677680706aa0ca",
-        "sha256": "cd8e989d5fa18b46526b5f594c048945dec5ce32bc1964bee29e2fb9407be275"
+        "prior_credit": "Diviánszky, Márton, Bene and Vértesi derive the critical efficiency as the reciprocal of the witness ratio for rank-one projective measurements when failures are assigned to the positive outcome, in Equation 38. They bound that ratio between 1.5682 and 2 in Equation 22 and pose sharpness for the general model immediately after Equation 38.",
+        "revision": "54f07a4d87a9b264933c21f8da2cf9de4b8982f2",
+        "sha256": "91a1e635c29bd18a811adc664cd4181c2d007b13666c5a23aa07794844bc2bc1"
       },
       "state": "preparing",
       "target_digest": "03ee74afc5baa789d21a0eade1532b2ba582d068607be19fb6b7ecd116c6f375"
