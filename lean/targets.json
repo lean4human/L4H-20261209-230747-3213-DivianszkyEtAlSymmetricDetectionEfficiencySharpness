@@ -24,6 +24,30 @@
           "value": "此问题询问，保留完整的探测失败数据并允许一般二结果量子比特测量后，采用秩一测量并合并失败结果得到的认证阈值是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "效率端点零和一都纳入。参数涵盖纯态、混合态和确定性二结果测量。见证分母严格为正。式 19 的上确界及阈值的下确界允许极限，固定矩阵的 L2 和 q 则可取到各自最大值。",
+        "correspondence": {
+          "conclusion": "待判定的是一般模型的非经典效率下确界是否等于式 19 见证比值上确界的倒数。这完整表达了式 38 后末句所问的上界尖锐性。",
+          "correspondence": "同版管理回读中的英中文题面与 frozen.md 两节逐字一致，英文假设也一致。中文题名和假设按同版管理回读核对。两种语言的 61 处题面及假设公式均通过指定 KaTeX 0.19.1 严格解析，其中两种语言的独立公式逐字相同。管理回读的 Lean 内容与 Target.lean 字节一致。",
+          "definitions": "冻结稿的共同损耗表、经典凸包、S、L2、q、KD 和效率下确界分别由 Target.lean 中对应的类型、有限和、sSup 和 sInf 给出。",
+          "hypotheses": "对称探测采用全部输入对共用的效率。探测成功允许任意合法二结果量子比特测量，失败保留第三输出。尺寸取任意正有限整数，经典模拟仅发送一个共享随机性下的比特。",
+          "reviewer": "site-review-ryBtYIDh6oZxlix-v0l_OVpEnvvIlR10mpb55h_ib44",
+          "scope": "核对同一对称效率参数下同时允许独立失败和一般成功测量的模型。原文中关于只保留第三结果的较窄问题和关于收紧常数区间的另一个问题均保有各自的陈述。",
+          "source_statement": "固定 arXiv:2211.17185v2 印刷页及 PDF 第 6 页右栏 II.C 节，式 38 后以 “It should be noted, however” 开头的段落末句询问最一般对称探测效率阈值的上界是否尖锐。"
+        },
+        "dependencies": "内容依据固定 v2 论文及同版管理回读，书目另与 DOI 登记核对。Lean 依赖 Mathlib 的实数、有限和、矩阵、平方根和上下确界。Lean 对应是静态审核，未执行本机 Lean。",
+        "domains": "所有正有限制备与设置规模共享同一个区间内的实效率。态向量在三维实单位球内，成功测量是合法的二效应 POVM。消息为布尔值，输出为 Option Bool，见证矩阵系数取实数。",
+        "evidence": {
+          "audit_sha256": "b24d32804f51fb7c466025e42b79bdbf6b40a10a16e378870e6404132522055a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7de670d35554b2c9139fa2667184ea52a1f803b90605d7b4ce723a99dbf0e675"
+        },
+        "nonvacuity": "单元素负一矩阵提供合格见证比值一。式 22 给出常数的正下界及有限上界。第 II.B 节式 29 至 32 的严格二输出违反经合并失败的反证可用于确认一般模型的非经典效率集合非空。",
+        "preparer": "site-publication-0c1b1d99c66a61254208a86845e7cc4467c1991b",
+        "reviewer": "site-review-ryBtYIDh6oZxlix-v0l_OVpEnvvIlR10mpb55h_ib44",
+        "source_sha256": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507",
+        "target_digest": "03ee74afc5baa789d21a0eade1532b2ba582d068607be19fb6b7ecd116c6f375"
+      },
       "source": {
         "authors": [
           "Péter Diviánszky",
@@ -37,7 +61,7 @@
         "revision": "0c1b1d99c66a61254208a86845e7cc4467c1991b",
         "sha256": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03ee74afc5baa789d21a0eade1532b2ba582d068607be19fb6b7ecd116c6f375"
     }
   }
