@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m\\ge 1$ be the numbers of preparations and measurement settings. Write $\\rho_x=(I+a_x\\cdot\\sigma)/2$ with $a_x\\in\\mathbb R^3$ and $\\|a_x\\|_2\\le1$. Here $\\sigma$ is the vector of Pauli matrices. For setting $y$, the binary observable is $t_y I+v_y\\cdot\\sigma$, with $t_y\\in\\mathbb R$, $v_y\\in\\mathbb R^3$ and $|t_y|+\\|v_y\\|_2\\le1$. The common efficiency gives",
+      "id": "qubit-domain",
+      "lean_fragment": "    ∃ n m : ℕ, 0 < n ∧ 0 < m ∧\n      ∃ (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n        (t : Fin m → ℝ) (v : Fin m → DivianszkySymmetricEfficiency.Vec3),\n        (∀ x, DivianszkySymmetricEfficiency.norm (a x) ≤ 1) ∧\n        (∀ y, |t y| + DivianszkySymmetricEfficiency.norm (v y) ≤ 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_\\eta(0\\mid x,y)=1-\\eta,\\qquad\np_\\eta(b\\mid x,y)=\\frac{\\eta}{2}\\bigl(1+b(t_y+a_x\\cdot v_y)\\bigr)\n\\quad(b\\in\\{-1,1\\}).\n$$",
+      "id": "lossy-table",
+      "lean_fragment": "noncomputable def DivianszkySymmetricEfficiency.lossyTable\n    {n m : ℕ} (η : ℝ) (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n    (t : Fin m → ℝ) (v : Fin m → DivianszkySymmetricEfficiency.Vec3) :\n    Fin n → Fin m → Option Bool → ℝ :=\n  fun x y outcome =>\n    match outcome with\n    | none => 1 - η\n    | some b =>\n      η * (1 + DivianszkySymmetricEfficiency.sign b *\n        (t y + DivianszkySymmetricEfficiency.dot (a x) (v y))) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical simulation is a convex combination of deterministic protocols. Each protocol sends a bit $f(x)$ and outputs $g(f(x),y)\\in\\{-1,0,1\\}$. The mixture weights are independent of the inputs, and the mixture must reproduce the probabilities for all three outcomes at every pair $(x,y)$.",
+      "id": "one-bit-mixture",
+      "lean_fragment": "/-- A deterministic strategy sends one bit and returns one of three outputs. -/\nabbrev DivianszkySymmetricEfficiency.Strategy (n m : ℕ) :=\n  (Fin n → Bool) × (Bool → Fin m → Option Bool)\n\n/-- Classical simulation by shared randomness over deterministic one-bit strategies. -/\ndef DivianszkySymmetricEfficiency.IsClassical\n    {n m : ℕ} (p : Fin n → Fin m → Option Bool → ℝ) : Prop :=\n  ∃ w : DivianszkySymmetricEfficiency.Strategy n m → ℝ,\n    (∀ s, 0 ≤ w s) ∧ (∑ s, w s = 1) ∧\n    (∀ x y b, p x y b =\n      ∑ s, w s * (if s.2 (s.1 x) y = b then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(M)&=\\sum_{x,y}M_{xy},\\\\",
+      "id": "witness-sum",
+      "lean_fragment": "/-- The sum of the witness coefficients from Eq. (20). -/\nnoncomputable def DivianszkySymmetricEfficiency.S\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  ∑ x, ∑ y, M x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_2(M)&=\\max_{f:\\{1,\\ldots,n\\}\\to\\{0,1\\}}\n   \\sum_{c\\in\\{0,1\\}}\\sum_y\\left|\\sum_{x:f(x)=c} M_{xy}\\right|,\\\\",
+      "id": "classical-witness-value",
+      "lean_fragment": "/-- The one-bit bound from Eq. (12), in the grouped form of Eq. (14). -/\nnoncomputable def DivianszkySymmetricEfficiency.L2\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  sSup {z : ℝ | ∃ a : Fin n → Bool,\n    z = ∑ c : Bool, ∑ y, |∑ x, if a x = c then M x y else 0|}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q(M)&=\\max_{\\substack{a_x,v_y\\in\\mathbb R^3\\\\\\|a_x\\|_2=\\|v_y\\|_2=1}}\n   \\sum_{x,y} M_{xy}\\,a_x\\cdot v_y .",
+      "id": "rank-one-witness-value",
+      "lean_fragment": "/-- The rank-one projective qubit value from Eq. (8). -/\nnoncomputable def DivianszkySymmetricEfficiency.q\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  sSup {z : ℝ |\n    ∃ (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n      (v : Fin m → DivianszkySymmetricEfficiency.Vec3),\n      (∀ x, DivianszkySymmetricEfficiency.norm (a x) = 1) ∧\n      (∀ y, DivianszkySymmetricEfficiency.norm (v y) = 1) ∧\n      z = ∑ x, ∑ y, M x y * DivianszkySymmetricEfficiency.dot (a x) (v y)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Eq. (19), $K_D$ is the supremum of $(q(M)-S(M))/(L_2(M)-S(M))$ over such matrices of all positive finite sizes with $L_2(M)>S(M)$.",
+      "id": "witness-supremum",
+      "lean_fragment": "/-- The value from Eq. (19), with positive denominators and arbitrary\npositive finite witness dimensions. -/\nnoncomputable def DivianszkySymmetricEfficiency.KD : ℝ :=\n  sSup {r : ℝ |\n    ∃ n m : ℕ, 0 < n ∧ 0 < m ∧\n      ∃ M : Matrix (Fin n) (Fin m) ℝ,\n        DivianszkySymmetricEfficiency.S M < DivianszkySymmetricEfficiency.L2 M ∧\n        r = (DivianszkySymmetricEfficiency.q M - DivianszkySymmetricEfficiency.S M) /\n          (DivianszkySymmetricEfficiency.L2 M - DivianszkySymmetricEfficiency.S M)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\eta_{\\mathrm{gen}}$ be the infimum of the efficiencies at which some such experiment with finitely many preparations and measurement settings produces a full three-outcome probability table that cannot be simulated by sending one classical bit with shared randomness. Allow arbitrary qubit states and binary qubit measurements on successful detection.",
+      "id": "general-threshold",
+      "lean_fragment": "/-- The infimum of efficiencies that allow a nonclassical table when\nfailures are recorded and the successful binary measurements are arbitrary. -/\nnoncomputable def DivianszkySymmetricEfficiency.threshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ n m : ℕ, 0 < n ∧ 0 < m ∧\n      ∃ (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n        (t : Fin m → ℝ) (v : Fin m → DivianszkySymmetricEfficiency.Vec3),\n        (∀ x, DivianszkySymmetricEfficiency.norm (a x) ≤ 1) ∧\n        (∀ y, |t y| + DivianszkySymmetricEfficiency.norm (v y) ≤ 1) ∧\n        ¬ DivianszkySymmetricEfficiency.IsClassical\n          (DivianszkySymmetricEfficiency.lossyTable η a t v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper obtains $1/K_D$ as the critical efficiency for rank-one projective measurements when failed detections are assigned to $+1$. Is the resulting upper bound for the general model sharp, that is, does $\\eta_{\\mathrm{gen}}=1/K_D$?",
+      "id": "sharpness",
+      "lean_fragment": "/-- The sharpness question in the final sentence of the paragraph after Eq. (38). -/\ndef wishpool_target_prop : Prop :=\n  DivianszkySymmetricEfficiency.threshold = 1 / DivianszkySymmetricEfficiency.KD",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "原文对秩一投影测量且将探测失败归为 $+1$ 的情形得到临界效率 $1/K_D$。该值作为一般模型临界效率的上界是否尖锐，即是否有 $\\eta_{\\mathrm{gen}}=1/K_D$？",
+      "id": "sharpness-zh",
+      "lean_fragment": "/-- The sharpness question in the final sentence of the paragraph after Eq. (38). -/\ndef wishpool_target_prop : Prop :=\n  DivianszkySymmetricEfficiency.threshold = 1 / DivianszkySymmetricEfficiency.KD",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c1b1d99c66a61254208a86845e7cc4467c1991b",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks whether the infimum of efficiencies allowing a full three-outcome table beyond classical one-bit simulation equals that reciprocal. The Lean definitions encode arbitrary qubit preparations, arbitrary binary measurements on successful detection and classical protocols with shared randomness.",
+      "credit": "Péter Diviánszky, István Márton, Erika Bene and Tamás Vértesi define the supremum of the witness ratios over all real matrices of positive finite dimensions with a positive denominator in Equation 19. Equation 22 bounds that supremum between 1.5682 and 2, inclusive. Equation 38 gives its reciprocal as the critical efficiency when measurements are rank-one projective and failures are assigned to the positive outcome. The final sentence of the following paragraph poses the general sharpness question.",
+      "motivation": "Keeping a separate detector failure outcome gives the observer more information. General binary qubit measurements on successful detection also enlarge the set of experiments. The question asks whether either change can lower the critical efficiency for certifying qubit communication against a classical bit.",
+      "statement": "Consider a prepare-and-measure experiment in which Alice sends a qubit prepared according to her input $x$. Bob chooses a binary qubit measurement according to his input $y$. With common detection efficiency $\\eta\\in[0,1]$, a successful detection reports $+1$ or $-1$ and a failed detection is recorded as a third outcome $0$.\n\nLet $\\eta_{\\mathrm{gen}}$ be the infimum of the efficiencies at which some such experiment with finitely many preparations and measurement settings produces a full three-outcome probability table that cannot be simulated by sending one classical bit with shared randomness. Allow arbitrary qubit states and binary qubit measurements on successful detection.\n\nThe paper obtains $1/K_D$ as the critical efficiency for rank-one projective measurements when failed detections are assigned to $+1$. Is the resulting upper bound for the general model sharp, that is, does $\\eta_{\\mathrm{gen}}=1/K_D$?",
+      "title": "Diviánszky–Márton–Bene–Vértesi question on sharpness of the symmetric detection-efficiency bound"
+    },
+    "zh": {
+      "contribution": "登记命题询问，能够产生无法用共享随机性下一比特经典通信复现的完整三结果概率表的效率下确界，是否等于该上确界的倒数。Lean 定义纳入任意量子比特制备、探测成功时的一般二结果测量以及共享随机性经典协议。",
+      "credit": "Péter Diviánszky、István Márton、Erika Bene 与 Tamás Vértesi 在式 19 中对所有分母为正的正有限尺寸实见证矩阵取比值的上确界。式 22 将这个上确界界定在 1.5682 与 2 之间，包含两端。式 38 给出该上确界的倒数，作为秩一投影测量且失败归为正结果时的临界效率。紧随式 38 的段落末句提出一般模型的上界是否尖锐。",
+      "motivation": "保留独立的探测失败结果会让观察者获得更多信息。允许探测成功时使用一般二结果量子比特测量也扩大了实验范围。原题询问，这些变化能否降低区分量子比特通信与一比特经典通信所需的探测效率。",
+      "statement": "在制备与测量实验中，Alice 根据输入 $x$ 制备并发送一个量子比特。Bob 根据输入 $y$ 选择一个二结果量子比特测量。共同探测效率为 $\\eta\\in[0,1]$。探测成功时报告 $+1$ 或 $-1$，探测失败时记录第三种结果 $0$。\n\n设 $\\eta_{\\mathrm{gen}}$ 为下列效率的下确界。在该效率下，存在一个具有有限多个制备和测量设置的上述实验，其完整三结果概率表无法用共享随机性下的一比特经典通信复现。允许任意量子比特态，探测成功时允许任意二结果量子比特测量。\n\n原文对秩一投影测量且将探测失败归为 $+1$ 的情形得到临界效率 $1/K_D$。该值作为一般模型临界效率的上界是否尖锐，即是否有 $\\eta_{\\mathrm{gen}}=1/K_D$？",
+      "title": "Diviánszky、Márton、Bene 与 Vértesi 关于对称探测效率上界尖锐性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230747-3213-DivianszkyEtAlSymmetricDetectionEfficiencySharpness",
+  "review_scope": {
+    "boundary_cases": "效率端点零和一都纳入。参数涵盖纯态、混合态和确定性二结果测量。见证分母严格为正。式 19 的上确界及阈值的下确界允许极限，固定矩阵的 L2 和 q 则可取到各自最大值。",
+    "correspondence": {
+      "conclusion": "待判定的是一般模型的非经典效率下确界是否等于式 19 见证比值上确界的倒数。这完整表达了式 38 后末句所问的上界尖锐性。",
+      "correspondence": "同版管理回读中的英中文题面与 frozen.md 两节逐字一致，英文假设也一致。中文题名和假设按同版管理回读核对。两种语言的 61 处题面及假设公式均通过指定 KaTeX 0.19.1 严格解析，其中两种语言的独立公式逐字相同。管理回读的 Lean 内容与 Target.lean 字节一致。",
+      "definitions": "冻结稿的共同损耗表、经典凸包、S、L2、q、KD 和效率下确界分别由 Target.lean 中对应的类型、有限和、sSup 和 sInf 给出。",
+      "hypotheses": "对称探测采用全部输入对共用的效率。探测成功允许任意合法二结果量子比特测量，失败保留第三输出。尺寸取任意正有限整数，经典模拟仅发送一个共享随机性下的比特。",
+      "reviewer": "site-review-ryBtYIDh6oZxlix-v0l_OVpEnvvIlR10mpb55h_ib44",
+      "scope": "核对同一对称效率参数下同时允许独立失败和一般成功测量的模型。原文中关于只保留第三结果的较窄问题和关于收紧常数区间的另一个问题均保有各自的陈述。",
+      "source_statement": "固定 arXiv:2211.17185v2 印刷页及 PDF 第 6 页右栏 II.C 节，式 38 后以 “It should be noted, however” 开头的段落末句询问最一般对称探测效率阈值的上界是否尖锐。"
+    },
+    "dependencies": "内容依据固定 v2 论文及同版管理回读，书目另与 DOI 登记核对。Lean 依赖 Mathlib 的实数、有限和、矩阵、平方根和上下确界。Lean 对应是静态审核，未执行本机 Lean。",
+    "domains": "所有正有限制备与设置规模共享同一个区间内的实效率。态向量在三维实单位球内，成功测量是合法的二效应 POVM。消息为布尔值，输出为 Option Bool，见证矩阵系数取实数。",
+    "nonvacuity": "单元素负一矩阵提供合格见证比值一。式 22 给出常数的正下界及有限上界。第 II.B 节式 29 至 32 的严格二输出违反经合并失败的反证可用于确认一般模型的非经典效率集合非空。",
+    "preparer": "site-publication-0c1b1d99c66a61254208a86845e7cc4467c1991b",
+    "reviewer": "site-review-ryBtYIDh6oZxlix-v0l_OVpEnvvIlR10mpb55h_ib44",
+    "source_sha256": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507",
+    "target_digest": "03ee74afc5baa789d21a0eade1532b2ba582d068607be19fb6b7ecd116c6f375"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Péter Diviánszky",
+      "István Márton",
+      "Erika Bene",
+      "Tamás Vértesi"
+    ],
+    "locator": "§II.C, printed and PDF p. 6, right column, final sentence of the paragraph immediately after Eq. (38), beginning “It should be noted, however”.",
+    "path": "README.md",
+    "prior_credit": "In Equation 38, Diviánszky, Márton, Bene and Vértesi derive the restricted critical efficiency as the reciprocal of the supremum of the witness ratios defined in Equation 19. Equation 22 bounds this supremum between 1.5682 and 2. The paragraph after Equation 38 asks whether the efficiency is sharp for the general model.",
+    "revision": "0c1b1d99c66a61254208a86845e7cc4467c1991b",
+    "sha256": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507"
+  },
+  "source_digest": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507",
+  "sources": {
+    "README.md": {
+      "sha256": "9ef84440f152a982de945b30bd4e64c82a52f648d748e863eefa49c485734507"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev DivianszkySymmetricEfficiency.Vec3 := Fin 3 → ℝ\n\nnoncomputable def DivianszkySymmetricEfficiency.dot\n    (u v : DivianszkySymmetricEfficiency.Vec3) : ℝ :=\n  ∑ i, u i * v i\n\nnoncomputable def DivianszkySymmetricEfficiency.norm\n    (v : DivianszkySymmetricEfficiency.Vec3) : ℝ :=\n  Real.sqrt (DivianszkySymmetricEfficiency.dot v v)\n\nnoncomputable def DivianszkySymmetricEfficiency.sign (b : Bool) : ℝ :=\n  if b = true then 1 else -1\n\n/-- The one-bit bound from Eq. (12), in the grouped form of Eq. (14). -/\nnoncomputable def DivianszkySymmetricEfficiency.L2\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  sSup {z : ℝ | ∃ a : Fin n → Bool,\n    z = ∑ c : Bool, ∑ y, |∑ x, if a x = c then M x y else 0|}\n\n/-- The sum of the witness coefficients from Eq. (20). -/\nnoncomputable def DivianszkySymmetricEfficiency.S\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  ∑ x, ∑ y, M x y\n\n/-- The rank-one projective qubit value from Eq. (8). -/\nnoncomputable def DivianszkySymmetricEfficiency.q\n    {n m : ℕ} (M : Matrix (Fin n) (Fin m) ℝ) : ℝ :=\n  sSup {z : ℝ |\n    ∃ (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n      (v : Fin m → DivianszkySymmetricEfficiency.Vec3),\n      (∀ x, DivianszkySymmetricEfficiency.norm (a x) = 1) ∧\n      (∀ y, DivianszkySymmetricEfficiency.norm (v y) = 1) ∧\n      z = ∑ x, ∑ y, M x y * DivianszkySymmetricEfficiency.dot (a x) (v y)}\n\n/-- The value from Eq. (19), with positive denominators and arbitrary\npositive finite witness dimensions. -/\nnoncomputable def DivianszkySymmetricEfficiency.KD : ℝ :=\n  sSup {r : ℝ |\n    ∃ n m : ℕ, 0 < n ∧ 0 < m ∧\n      ∃ M : Matrix (Fin n) (Fin m) ℝ,\n        DivianszkySymmetricEfficiency.S M < DivianszkySymmetricEfficiency.L2 M ∧\n        r = (DivianszkySymmetricEfficiency.q M - DivianszkySymmetricEfficiency.S M) /\n          (DivianszkySymmetricEfficiency.L2 M - DivianszkySymmetricEfficiency.S M)}\n\n/-- The output none records a failed detection. The binary measurement on\nsuccess has observable with Bloch coefficients t and v. -/\nnoncomputable def DivianszkySymmetricEfficiency.lossyTable\n    {n m : ℕ} (η : ℝ) (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n    (t : Fin m → ℝ) (v : Fin m → DivianszkySymmetricEfficiency.Vec3) :\n    Fin n → Fin m → Option Bool → ℝ :=\n  fun x y outcome =>\n    match outcome with\n    | none => 1 - η\n    | some b =>\n      η * (1 + DivianszkySymmetricEfficiency.sign b *\n        (t y + DivianszkySymmetricEfficiency.dot (a x) (v y))) / 2\n\n/-- A deterministic strategy sends one bit and returns one of three outputs. -/\nabbrev DivianszkySymmetricEfficiency.Strategy (n m : ℕ) :=\n  (Fin n → Bool) × (Bool → Fin m → Option Bool)\n\n/-- Classical simulation by shared randomness over deterministic one-bit strategies. -/\ndef DivianszkySymmetricEfficiency.IsClassical\n    {n m : ℕ} (p : Fin n → Fin m → Option Bool → ℝ) : Prop :=\n  ∃ w : DivianszkySymmetricEfficiency.Strategy n m → ℝ,\n    (∀ s, 0 ≤ w s) ∧ (∑ s, w s = 1) ∧\n    (∀ x y b, p x y b =\n      ∑ s, w s * (if s.2 (s.1 x) y = b then 1 else 0))\n\n/-- The infimum of efficiencies that allow a nonclassical table when\nfailures are recorded and the successful binary measurements are arbitrary. -/\nnoncomputable def DivianszkySymmetricEfficiency.threshold : ℝ :=\n  sInf {η : ℝ | 0 ≤ η ∧ η ≤ 1 ∧\n    ∃ n m : ℕ, 0 < n ∧ 0 < m ∧\n      ∃ (a : Fin n → DivianszkySymmetricEfficiency.Vec3)\n        (t : Fin m → ℝ) (v : Fin m → DivianszkySymmetricEfficiency.Vec3),\n        (∀ x, DivianszkySymmetricEfficiency.norm (a x) ≤ 1) ∧\n        (∀ y, |t y| + DivianszkySymmetricEfficiency.norm (v y) ≤ 1) ∧\n        ¬ DivianszkySymmetricEfficiency.IsClassical\n          (DivianszkySymmetricEfficiency.lossyTable η a t v)}\n\n/-- The sharpness question in the final sentence of the paragraph after Eq. (38). -/\ndef wishpool_target_prop : Prop :=\n  DivianszkySymmetricEfficiency.threshold = 1 / DivianszkySymmetricEfficiency.KD\n",
+    "state": "preparing",
+    "target_digest": "03ee74afc5baa789d21a0eade1532b2ba582d068607be19fb6b7ecd116c6f375"
+  },
+  "target_id": "proposition"
+}
